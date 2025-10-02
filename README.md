@@ -1,5 +1,5 @@
 
-    A lightweight interface for producing publication-quality plots 
+   A lightweight interface for producing publication-quality plots 
     from C++ using LaTeX (TikZ/PGFPlots).
 
     Overview:
@@ -54,8 +54,9 @@
                 fig2.setView(0.0, 90.0);
                 fig2.setLabels({"$\\xi$", "$\\eta$", "$N(\\xi,\\eta)$"});
                 fig2.setZLimits({0.0});
+                fig2.setTitle("Basis Function");
                 fig2.plot3("Bspline_basis_2D_p_2_q_1.csv",{0,1,6}, 
-                           "Basis Function", "", "surf", true);
+                           "", "surf", true);
         }
 
     Requirements:
@@ -67,7 +68,7 @@
     - Legend text is optional; omit to plot without legend entry.
     - Axis labels and limits are set once per figure (mode=1).
     - By default, plots cycle through ColorBrewer "Set1" palette.
-    - Intermediate .aux/.log files are produced by pdflatex.
+    - Intermediate .aux/.log files are produced by pdflatex (now it is automatically deleted)
 
     Author: L4DpZWUdXL
     Date:   Oct-2-2025

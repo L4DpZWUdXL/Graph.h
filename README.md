@@ -1,5 +1,4 @@
-/*  Graph.h
-    -------------------------------------------------------------
+
     A lightweight interface for producing publication-quality plots 
     from C++ using LaTeX (TikZ/PGFPlots).
 
@@ -70,7 +69,5 @@
     - By default, plots cycle through ColorBrewer "Set1" palette.
     - Intermediate .aux/.log files are produced by pdflatex.
 
-    Author: M.Kim
+    Author: L4DpZWUdXL
     Date:   Oct-2-2025
-    -------------------------------------------------------------
-*/

@@ -55,8 +55,9 @@
                 fig2.setView(0.0, 90.0);
                 fig2.setLabels({"$\\xi$", "$\\eta$", "$N(\\xi,\\eta)$"});
                 fig2.setZLimits({0.0});
+                fig2.setTitle("Basis Function");
                 fig2.plot3("Bspline_basis_2D_p_2_q_1.csv",{0,1,6}, 
-                           "Basis Function", "", "surf", true);
+                           "", "surf", true);
         }
 
     Requirements:
@@ -70,7 +71,7 @@
     - By default, plots cycle through ColorBrewer "Set1" palette.
     - Intermediate .aux/.log files are produced by pdflatex.
 
-    Author: M.Kim
+    Author: dominickim
     Date:   Oct-2-2025
     -------------------------------------------------------------
 */
@@ -121,6 +122,8 @@ void pgfplots3(
     const std::vector<double>&          // view option
 );
 
+// Clean up auxiliary LaTeX files (keep .tex and .pdf)
+void Clean_up_aux(const std::string&);
 
 class Graph {
 public: 
@@ -269,7 +272,7 @@ void pgfplots2(int mode, AxisType axisType,
         }
         outputFile << "legend style={at={(1.2,1), anchor=north west}},\n"
                    << "grid = major, \n"
-                   << "cycle list/Set1, \n"
+                   << "cycle list/Set1, \n"     // See options https://tikz.dev/pgfplots/libs-colorbrewer
                    << "] \n";        
     }
     
@@ -295,6 +298,19 @@ void pgfplots2(int mode, AxisType axisType,
         std::cout << "Compilation successful. Check " << filename << ".pdf\n";
     else
         std::cout << "Compilation failed.\n";
+
+    Clean_up_aux(filename);    
+    // // Clean up auxiliary files (keep .tex and .pdf)
+    // std::vector<std::string> auxFiles = {
+    //     filename + ".aux",
+    //     filename + ".log",
+    //     filename + ".out",
+    //     filename + ".toc"
+    // };
+
+    // for (const auto& f : auxFiles) {
+    //     std::remove(f.c_str());  // C standard library function
+    // }
 }
 
 inline std::string AxisTypeString (AxisType type) {
@@ -455,6 +471,23 @@ void pgfplots3(int mode,
         std::cout << "Compilation successful. Check " << filename << ".pdf\n";
     else
         std::cout << "Compilation failed.\n";
+    
+    Clean_up_aux(filename);    
+}
+
+void Clean_up_aux(const std::string& filename)
+{   // Clean up auxiliary files (keep .tex and .pdf)
+    std::vector<std::string> auxFiles = {
+        // filename + ".tex",       // activate this to delete .tex file 
+        filename + ".aux",
+        filename + ".log",
+        filename + ".out",
+        filename + ".toc"
+    };
+
+    for (const auto& f : auxFiles) {
+        std::remove(f.c_str());  // C standard library function
+    }       
 }
 
 #endif
